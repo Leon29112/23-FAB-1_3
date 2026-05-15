@@ -1,0 +1,6 @@
+ru\labs\netapps\web\HelloServlet.class
+ru\labs\netapps\model\Variant.class
+ru\labs\netapps\util\VariantUtil.class
+ru\labs\netapps\web\Task.class
+ru\labs\netapps\web\TaskCreateServlet.class
+ru\labs\netapps\web\TaskListServlet.class

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee 
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+    
+    <display-name>netapps</display-name>
+    
+    <welcome-file-list>
+        <welcome-file>hello</welcome-file>
+    </welcome-file-list>
+    
+    <servlet>
+        <servlet-name>HelloServlet</servlet-name>
+        <servlet-class>ru.labs.netapps.web.HelloServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>HelloServlet</servlet-name>
+        <url-pattern>/hello</url-pattern>
+    </servlet-mapping>
+    
+        <!-- Сервлеты для ЛР2 -->
+    <!-- Сервлет для списка задач -->
+    <servlet>
+        <servlet-name>TaskListServlet</servlet-name>
+        <servlet-class>ru.labs.netapps.web.TaskListServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TaskListServlet</servlet-name>
+        <url-pattern>/app/tasks</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Сервлет для создания задач -->
+    <servlet>
+        <servlet-name>TaskCreateServlet</servlet-name>
+        <servlet-class>ru.labs.netapps.web.TaskCreateServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TaskCreateServlet</servlet-name>
+        <url-pattern>/app/tasks/create</url-pattern>
+    </servlet-mapping>
+    
+        <!-- Сервлеты для авторизации (ЛР3) -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>ru.labs.netapps.web.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>ru.labs.netapps.web.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+    
+        <!-- Фильтры (ЛР4) -->
+    <filter>
+        <filter-name>Utf8Filter</filter-name>
+        <filter-class>ru.labs.netapps.filter.Utf8Filter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>Utf8Filter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+    <filter>
+        <filter-name>RequestLoggingFilter</filter-name>
+        <filter-class>ru.labs.netapps.filter.RequestLoggingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>RequestLoggingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+</web-app>

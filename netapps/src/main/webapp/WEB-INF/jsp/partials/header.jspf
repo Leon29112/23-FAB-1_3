@@ -1,0 +1,207 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title><c:out value="${pageTitle}"/> - Лабораторные работы</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f5f5f5;
+        }
+        
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px;
+        }
+        
+        /* Шапка */
+        header {
+            background: #0066cc;
+            color: white;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        header h2 {
+            margin: 0 0 5px 0;
+        }
+        
+        header p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .variant-badge {
+            background: #ff9900;
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        
+        /* Меню */
+        .menu {
+            background: white;
+            padding: 10px 20px;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .menu a {
+            margin-right: 20px;
+            color: #0066cc;
+            text-decoration: none;
+        }
+        
+        .menu a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Карточки задач */
+        .task-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .task-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .task-description {
+            color: #666;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        
+        .task-date {
+            font-size: 11px;
+            color: #999;
+            margin-top: 8px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            color: #666;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .btn:hover { background: #0052a3; }
+        .btn-danger {
+            background: #cc0000;
+        }
+        .btn-danger:hover { background: #990000; }
+        
+        .user-info {
+            background: #e6f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .error {
+            background: #ffcccc;
+            color: #cc0000;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .request-id {
+            font-family: monospace;
+            font-size: 11px;
+            background: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        textarea {
+            height: 100px;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>📚 Программирование сетевых приложений</h2>
+    <p>
+        Вариант: <strong><c:out value="${sessionScope.code}"/></strong>
+        <span class="variant-badge">LAST4: <c:out value="${sessionScope.last4}"/></span>
+    </p>
+</header>
+
+<div class="menu">
+    <a href="${pageContext.request.contextPath}/hello?code=22ФАБИВ115">🏠 Главная</a>
+    <a href="${pageContext.request.contextPath}/app/tasks">📋 Задачи</a>
+    
+    <c:choose>
+        <c:when test="${not empty sessionScope.username}">
+            <span style="float: right;">
+                👤 <c:out value="${sessionScope.username}"/>
+                <a href="${pageContext.request.contextPath}/logout" style="color: #cc0000; margin-left: 15px;">🚪 Выйти</a>
+            </span>
+        </c:when>
+        <c:otherwise>
+            <span style="float: right;">
+                <a href="${pageContext.request.contextPath}/login">🔐 Войти</a>
+            </span>
+        </c:otherwise>
+    </c:choose>
+    <div style="clear: both;"></div>
+</div>
+
+<div class="container">

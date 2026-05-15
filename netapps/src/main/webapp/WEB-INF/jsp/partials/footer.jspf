@@ -1,0 +1,11 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+</div> <!-- закрываем container -->
+
+<footer style="text-align: center; margin-top: 30px; padding: 20px; color: #999; font-size: 12px; border-top: 1px solid #ddd;">
+    <p>Лабораторная работа 5: JSP + JSTL</p>
+    <p>Request ID: <span class="request-id"><c:out value="${requestId}"/></span></p>
+</footer>
+
+</body>
+</html>
